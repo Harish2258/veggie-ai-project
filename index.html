@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Veggie AI</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI';
+            background: linear-gradient(135deg, #1d2671, #c33764);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(15px);
+            padding: 30px;
+            width: 420px;
+            border-radius: 20px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #00c853;
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #009624;
+        }
+
+        img {
+            margin-top: 15px;
+            width: 250px;
+            border-radius: 15px;
+        }
+
+        iframe {
+            margin-top: 10px;
+            border-radius: 10px;
+        }
+
+        .loader {
+            display: none;
+            margin-top: 10px;
+        }
+    </style>
+
+    <script>
+        function showLoader() {
+            document.getElementById("loader").style.display = "block";
+        }
+    </script>
+
+</head>
+
+<body>
+
+<div class="card">
+    <h1>🥕 Veggie AI</h1>
+
+    <form method="POST" enctype="multipart/form-data" onsubmit="showLoader()">
+        <input type="file" name="image" required><br><br>
+        <button type="submit">Upload</button>
+    </form>
+
+    <div id="loader" class="loader">⏳ Processing...</div>
+
+    {% if image_file %}
+        <h3>Uploaded Image</h3>
+        <img src="{{ image_file }}">
+
+        <h3>Detected: {{ result }}</h3>
+        <p>Confidence: {{ confidence }}%</p>
+
+        <h3>Recipe Videos</h3>
+
+        {% for video in videos %}
+            <p>{{ video.title }}</p>
+            <iframe width="300" height="200"
+                src="{{ video.embed }}"
+                frameborder="0" allowfullscreen>
+            </iframe>
+        {% endfor %}
+    {% endif %}
+
+</div>
+
+</body>
+</html>
